@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Sharjeel Store</title><script src="https://cdn.tailwindcss.com"></script>
+<style>*{box-sizing:border-box;font-family:Inter,system-ui,sans-serif}body{margin:0;background:#f8fafc;color:#0f172a;padding-bottom:80px}.card{background:white;border:1px solid #e2e8f0;border-radius:18px}.pill{border-radius:999px}.toast{transform:translate(-50%,-100px);transition:.25s}.toast.show{transform:translate(-50%,0)}.nav{box-shadow:0 -5px 20px #0f172a12}</style>
+</head><body>
+<div class="bg-slate-950 text-white px-3 py-2 flex justify-between text-xs"><span>⚡ Flash Deal: <b class="text-amber-300">SHARJEEL10</b> for 10% OFF</span><span class="text-emerald-400">● OPEN</span></div>
+<header class="sticky top-0 z-30 bg-gradient-to-br from-emerald-900 to-emerald-700 text-white px-4 py-3 shadow-lg">
+<div class="flex justify-between items-center"><div><h1 class="text-xl font-extrabold">Sharjeel Store</h1><p class="text-xs text-emerald-100">Quality Products & Advance Delivery</p></div><a href="https://wa.me/923203664673" class="bg-green-500 px-3 py-2 rounded-full text-xs font-bold">WhatsApp</a></div>
+<div class="flex gap-2 mt-3"><input id="search" oninput="render()" placeholder="Search products..." class="flex-1 h-10 px-4 rounded-full text-slate-800 text-sm outline-none"><select id="sort" onchange="render()" class="h-10 px-2 rounded-full bg-emerald-950 text-xs"><option value="latest">Latest</option><option value="low">Low price</option><option value="high">High price</option></select></div>
+</header>
+<main class="max-w-3xl mx-auto px-4">
+<div class="card mt-4 p-4 flex justify-between items-center"><div><b class="text-sm">Direct WhatsApp Order & Help</b><p class="text-emerald-800 font-bold">03203664673</p><p class="text-xs text-slate-500">Free delivery on orders above 200 Riyal</p></div><a href="https://wa.me/923203664673" class="bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-bold">Chat Now</a></div>
+<div class="flex gap-2 overflow-auto py-4" id="cats"></div>
+<div class="flex justify-between mb-3"><h2 id="heading" class="font-extrabold">Featured Products</h2><span id="count" class="text-xs bg-slate-200 px-3 py-1 pill"></span></div>
+<div id="grid" class="grid grid-cols-2 gap-3"></div>
+</main>
+<nav class="nav fixed bottom-0 left-0 right-0 h-16 bg-white border-t flex justify-around items-center z-40"><button onclick="switchTab('store')" class="text-emerald-800 font-bold text-xs">🏪<br>Store</button><button onclick="switchTab('cart')" class="text-slate-500 font-bold text-xs">🛒<br>Cart <span id="cartCount" class="bg-emerald-800 text-white rounded-full px-1">0</span></button></nav>
+<div id="toast" class="toast fixed top-14 left-1/2 z-50 bg-slate-900 text-white px-4 py-2 rounded-full text-xs">Added to Cart</div>
+<script>
+const products=[
+{id:'1',title:'Royal Oud Perfume',category:'Perfumes',subtitle:'Elegant Floral & Woody Notes • 100ml',price:50,old:65,badge:'23% OFF',emoji:'🧴'},
+{id:'2',title:'Premium Cotton Jacket',category:'Clothes',subtitle:'Cotton Jacket • Size M/L/XL',price:100,old:130,badge:'23% OFF',emoji:'🧥'},
+{id:'3',title:'Kashmiri Almonds',category:'Dry Fruits',subtitle:'Fresh Export Grade • 500g Pack',price:38,old:48,badge:'21% OFF',emoji:'🌰'},
+{id:'4',title:'100% Pure Desi Ghee',category:'Desi Ghee & Honey',subtitle:'Homemade Ghee • 1 Kg Jar',price:75,old:90,badge:'17% OFF',emoji:'🫙'},
+{id:'5',title:'Raw Sidr Honey',category:'Desi Ghee & Honey',subtitle:'Unfiltered Natural Honey • 500g',price:65,old:80,badge:'19% OFF',emoji:'🍯'},
+{id:'6',title:'Organic Kalonji Seeds',category:'Spices & Herbs',subtitle:'Pure Cleaned Black Seed • 250g',price:18,old:24,badge:'25% OFF',emoji:'🌿'}];
+const cats=['All','Dry Fruits','Desi Ghee & Honey','Spices & Herbs','Perfumes','Clothes','Accessories'];let category='All',cart=[];
+function art(p){const s=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#047857"/><circle cx="200" cy="180" r="95" fill="#ffffff33"/><text x="200" y="220" font-size="110" text-anchor="middle">${p.emoji}</text><text x="200" y="335" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="white">${p.title.toUpperUpperCase()}</text></svg>`;return 'data:image/svg+xml;utf8,'+encodeURIComponent(s)}
+function showToast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),1800)}
+function renderCats(){document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="category='${c}';render()" class="px-4 py-2 text-xs font-bold whitespace-nowrap pill ${category===c?'bg-emerald-800 text-white':'bg-white border border-slate-200'}">${c}</button>`).join('')}
+function render(){renderCats();let q=document.getElementById('search').value.toLowerCase();let list=products.filter(p=>(category==='All'||p.category===category)&&(!q||(p.title+' '+p.category+' '+p.subtitle).toLowerCase().includes(q)));let sort=document.getElementById('sort').value;if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);document.getElementById('count').textContent=list.length+' items';document.getElementById('grid').innerHTML=list.map(p=>`<div class="card overflow-hidden flex flex-col"><div class="aspect-square bg-emerald-900 relative"><img src="${art(p)}" class="w-full h-full object-cover"><span class="absolute left-2 top-2 bg-rose-600 text-white text-[10px] font-bold px-2 py-1 pill">${p.badge}</span></div><div class="p-3 flex-1 flex flex-col justify-between"><div><h3 class="text-sm font-extrabold">${p.title}</h3><p class="text-[11px] text-slate-500 mt-1">${p.subtitle}</p></div><div class="mt-3"><div class="mb-2"><b class="text-sm text-emerald-800">${p.price} Riyal</b> <del class="text-xs text-slate-400">${p.old}</del></div><button onclick="add('${p.id}')" class="w-full bg-emerald-800 text-white py-2 rounded-xl text-xs font-bold">Add to Cart</button></div></div></div>`).join('')}
+function add(id){let p=products.find(x=>x.id===id);cart.push(p);document.getElementById('cartCount').textContent=cart.length;showToast(p.title+' added to Cart')}
+function switchTab(t){if(t==='cart'){let total=cart.reduce((s,p)=>s+p.price,0);showToast(cart.length?'Cart total: '+total+' Riyal':'Your cart is empty')}else window.scrollTo({top:0,behavior:'smooth'})}
+render();
+</script></body></html>
